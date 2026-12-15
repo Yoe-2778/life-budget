@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3e9">
+  <meta name="description" content="用 10 枚筹码排一个月的生活，再看看变忙时，你想把什么留下。">
+  <title>人生预算局 · 有些东西，我想留一份</title>
+  <link rel="stylesheet" href="./budget.css">
+  <script src="./reading.js" defer></script>
+  <script src="./budget.js" defer></script>
+</head>
+<body>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="balance" viewBox="0 0 32 32"><path d="M16 4v24m-8 0h16M5 10h22M8 10l-5 10h10L8 10Zm16 0-5 10h10l-5-10Z"/></symbol>
+    <symbol id="margin" viewBox="0 0 48 48">
+      <rect x="7" y="10" width="32" height="30" rx="5" fill="#fff9e6"/>
+      <path d="M7 19v-4a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v4Z" fill="#80b69b"/>
+      <path d="M15 7v7m16-7v7M13 25h3m5 0h3m-11 7h3"/>
+      <path d="M25 38c-2-9 4-13 18-14-1 12-7 18-18 14Z" fill="#a1cc85"/>
+      <path d="m22 42 14-12"/>
+    </symbol>
+    <symbol id="freedom" viewBox="0 0 48 48">
+      <path d="M4 36c5 6 13 4 13-1 0-4-6-4-6 0 0 5 10 9 15 3" stroke-dasharray="2 4"/>
+      <path d="M5 19 43 6 32 37 21 27l-5 5-1-9Z" fill="#fff9e8"/>
+      <path d="m15 23 28-17-22 21-5 5Z" fill="#8abbc8"/>
+      <path d="m21 27 22-21-11 31Z" fill="#afd4dd"/>
+      <path d="M8 10h6m-3-3v6" stroke="#a7692b"/>
+    </symbol>
+    <symbol id="progress" viewBox="0 0 48 48">
+      <circle cx="12" cy="18" r="5.5" fill="#f9c96c" stroke="#ac642a"/>
+      <path d="M25 21V5c5-4 10 5 16 1v10c-6 4-11-5-16-1" fill="#e7835f"/>
+      <path d="m4 40 11-16 6 9 8-5 5-3 10 15Z" fill="#92b8a7"/>
+      <path d="m10 40 15-22 14 22Z" fill="#5d9785"/>
+      <path d="m17.5 29 7.5-11 7 11-5.5-1.5-3 3.5-2.5-3Z" fill="#fffbee"/>
+    </symbol>
+    <symbol id="company" viewBox="0 0 48 48">
+      <path d="M24 17 17 11c-5-6 4-11 7-5 4-6 12-1 7 5Z" fill="#e37968" stroke="#963f37"/>
+      <path d="M11 24H7c-6 0-5 10 4 10m26-10h4c6 0 5 10-4 10"/>
+      <path d="M9 20h15v13a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6Z" fill="#f4bf76"/>
+      <path d="M24 20h15v13a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6Z" fill="#83b8a7"/>
+      <path d="M13 25v5m15-5v5" stroke="#fff7dd" stroke-width="2.8"/>
+      <path d="M7 40h34"/>
+    </symbol>
+    <symbol id="explore" viewBox="0 0 48 48">
+      <circle cx="24" cy="7" r="4" fill="#f2c16c"/>
+      <circle cx="24" cy="26" r="17.5" fill="#f6c474"/>
+      <circle cx="24" cy="26" r="13.5" fill="#fffae9" stroke-width="1.5"/>
+      <path d="M24 14v2m0 20v2m-12-12h2m20 0h2"/>
+      <path d="m16 34 5-11 11-5-5 11Z" fill="#7fbcb8"/>
+      <path d="m21 23 11-5-5 11Z" fill="#ec806c"/>
+      <circle cx="24" cy="26" r="1.9" fill="#fff9e4" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="rest" viewBox="0 0 48 48">
+      <path d="M26 5a17.5 17.5 0 1 0 15 22C28 32 17 17 26 5Z" fill="#f5ce7c"/>
+      <path d="M12 20q2.4 3.5 5 0"/>
+      <path d="M35 6q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z" fill="#fffbea" stroke="#55537c" stroke-width="1.6"/>
+      <path d="M16 41a5 5 0 1 1 1-10 8 8 0 0 1 15 2 4.5 4.5 0 1 1 3 8Z" fill="#fffdf4"/>
+    </symbol>
+  </svg>
+  <header class="mast wrap">
+    <div class="brand"><span class="brand-icon"><svg aria-hidden="true"><use href="#balance"/></svg></span><span>人生预算局<small>LIFE BUDGET CLUB</small></span></div>
+    <span class="edition"><span>VOL. 01 / </span>生活取舍实验</span>
+  </header>
+  <main class="wrap" id="main">
+    <section id="landing" aria-labelledby="landing-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="cover-kicker">一个月的生活提案</p>
+          <h1 id="landing-title">有些东西，<br>我想<em>留一份</em>。</h1>
+          <p class="lead">把下个月的时间和精力换成 <strong>10 枚筹码</strong>。<br>计划被打乱时，你最舍不得拿走哪一枚？</p>
+        </div>
+        <img class="hero-art" src="./cover.svg" width="474" height="370" alt="深绿色背景上的生活配额单和一枚刻着 10 的金色筹码。">
+        <div class="hero-action">
+          <button type="button" class="primary" id="start">开始分筹码 <span aria-hidden="true">→</span></button>
+          <p class="subnote">约 3 分钟 <span>·</span> 无需登录</p>
+        </div>
+      </div>
+      <ol class="overview" aria-label="三个步骤">
+        <li>
+          <svg viewBox="0 0 56 52" aria-hidden="true">
+            <g fill="#e7a546"><path d="M4 31v9c0 8 29 8 29 0v-9"/><path d="M4 23v9c0 8 29 8 29 0v-9"/><path d="M4 15v9c0 8 29 8 29 0v-9"/></g>
+            <ellipse cx="18.5" cy="15" rx="14.5" ry="6" fill="#ffe092"/>
+            <circle cx="37" cy="31" r="15" fill="#f6c25f"/><circle cx="37" cy="31" r="11" fill="#ffe79b" stroke="#b57a34"/>
+            <path d="m37 24 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#d28c32" stroke="none"/>
+          </svg>
+          <div><strong>分配筹码</strong><small>安排理想的一个月</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 52" aria-hidden="true">
+            <rect x="6" y="10" width="28" height="37" rx="4" transform="rotate(-12 20 28)" fill="#e7875d"/>
+            <g transform="rotate(10 34 24)"><rect x="19" y="4" width="30" height="40" rx="4" fill="#fff5d8"/>
+            <rect x="23" y="8" width="22" height="32" rx="2" fill="#87b9a5" stroke="none"/>
+            <path d="m34 13 3 8 6 3-6 3-3 8-3-8-6-3 6-3Z" fill="#fff3bd"/></g>
+          </svg>
+          <div><strong>抽事件卡</strong><small>变故来了，重新取舍</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 52" aria-hidden="true">
+            <path d="M9 5h35v42l-5-4-6 4-6-4-6 4-6-4-6 4Z" fill="#fff6dd"/>
+            <path d="M9 5h35v10H9z" fill="#73ad93"/><path d="M16 22h20m-20 6h12m-12 6h8"/>
+            <circle cx="41" cy="35" r="11" fill="#f5c565"/><path d="m36 35 3 3 7-7"/>
+          </svg>
+          <div><strong>收下小票</strong><small>读懂自己的选择</small></div>
+        </li>
+      </ol>
+    </section>
+    <section id="play" class="play" aria-labelledby="play-title" hidden>
+      <ol class="steps" aria-label="进度"><li>01 分配</li><li>02 取舍</li></ol>
+      <div class="play-heading">
+        <div><p class="eyebrow" id="stage-kicker"></p><h1 id="play-title" tabindex="-1"></h1><p class="lead" id="stage-copy"></p></div>
+        <aside class="budget-box" aria-label="本轮筹码"><span id="budget-label"></span><strong id="budget-value"></strong><div class="coin-line" id="coin-line" aria-hidden="true"></div></aside>
+      </div>
+      <aside class="event-card" id="event-card" aria-labelledby="event-title" hidden>
+        <div class="event-heading"><div><p class="eyebrow">本月事件卡</p><h2 id="event-title"></h2></div><p id="event-budget" aria-label="筹码调整"></p></div>
+        <p id="event-story"></p>
+        <p class="event-prompt" id="event-prompt"></p>
+      </aside>
+      <ul class="choices" id="choices" aria-label="生活卡"></ul>
+      <div class="play-actions"><button type="button" class="quiet" id="back">← 上一步</button><span id="play-hint" role="status"></span><button type="button" class="primary" id="next"></button></div>
+    </section>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <article class="receipt" aria-label="我的生活小票">
+        <header class="receipt-header">
+          <h1 id="result-title" tabindex="-1"><svg aria-hidden="true"><use href="#balance"/></svg>你的生活小票</h1>
+          <span id="receipt-event"></span>
+        </header>
+        <div class="receipt-message">
+          <h2 id="receipt-title"></h2>
+          <p id="receipt-copy"></p>
+          <div class="receipt-quote"><span aria-hidden="true">“</span><p id="receipt-note"></p></div>
+        </div>
+        <div class="ticket-tear" aria-hidden="true"></div>
+        <table aria-label="两轮筹码对照"><thead><tr><th scope="col">生活项目</th><th scope="col">原预算</th><th scope="col">调整后</th><th scope="col">变化</th></tr></thead><tbody id="receipt-items"></tbody><tfoot><tr><th scope="row">筹码合计</th><td id="receipt-opening"></td><td id="receipt-total"></td><td id="receipt-delta"></td></tr></tfoot></table>
+        <footer class="receipt-footer"><p id="receipt-footer"></p><span aria-hidden="true"></span></footer>
+      </article>
+      <div class="result-actions"><button type="button" class="primary" id="download">下载生活小票 <span aria-hidden="true">↓</span></button><button type="button" class="quiet" id="edit">调整取舍</button><button type="button" class="quiet" id="restart">再玩一次</button></div>
+      <p id="download-status" role="status"></p>
+      <aside class="author-note" aria-labelledby="author-name">
+        <div>
+          <h2 id="author-name">作者@Yoe1（小红书）</h2>
+          <p>本测试为原创自我探索工具，未经心理测量学验证，不用于心理诊断或关系匹配预测。</p>
+          <p>如果这份小测试帮你多了解了自己一点，欢迎各位宝宝随心打赏。谢谢你的喜欢与支持 ♡</p>
+        </div>
+        <a class="reward-code" href="./wechat-reward.jpg" target="_blank" rel="noopener" aria-label="在新标签页查看微信赞赏码原图">
+          <img src="./wechat-reward.jpg" width="1152" height="1152" alt="xH 的微信赞赏码" loading="lazy">
+          <span>点击放大赞赏码</span>
+        </a>
+      </aside>
+    </section>
+  </main>
+  <footer class="footer wrap"><span>LIFE BUDGET CLUB</span><span>一份关于「我想怎么过」的记录</span></footer>
+  <noscript><p class="wrap">开启 JavaScript 后即可分配筹码。</p></noscript>
+</body>
+</html>
